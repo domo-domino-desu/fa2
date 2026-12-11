@@ -2,9 +2,9 @@ package me.domino.fa2.data.remote.translation
 
 import io.ktor.http.ContentType
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 internal class GoogleTranslationClient(
@@ -23,8 +23,8 @@ internal class GoogleTranslationClient(
                             "sl" to mapSourceLanguage(request.sourceLanguageCode),
                             "tl" to mapTargetLanguage(request.targetLanguageCode),
                             "dt" to "t",
-                            "strip" to "1",
-                            "nonced" to "1",
+                            "dj" to "1",
+                            "ie" to "UTF-8",
                             "q" to request.sourceText,
                         ),
                     accept = ContentType.Application.Json,
@@ -32,12 +32,11 @@ internal class GoogleTranslationClient(
         )
     ensureTranslationSuccess(response.statusCode, response.body, provider = "Google")
 
-    val root = json.parseToJsonElement(response.body).jsonArray
-    val chunks = root.getOrNull(0)?.jsonArray.orEmpty()
+    val root = json.parseToJsonElement(response.body).jsonObject
+    val chunks = root["sentences"]?.jsonArray.orEmpty()
     val translated =
         chunks
-            .mapNotNull { it as? JsonArray }
-            .mapNotNull { it.getOrNull(0)?.jsonPrimitive?.contentOrNull }
+            .mapNotNull { it.jsonObject["trans"]?.jsonPrimitive?.contentOrNull }
             .joinToString("")
             .trim()
 

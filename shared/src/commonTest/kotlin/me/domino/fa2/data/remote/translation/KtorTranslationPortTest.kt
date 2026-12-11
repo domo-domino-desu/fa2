@@ -18,7 +18,7 @@ class KtorTranslationPortTest {
   fun googleClientParsesJoinedSegments() = runTest {
     val client =
         GoogleTranslationClient(
-            transport = mockTransport("""[[["你好","hello",null,null,1]],null,"en"]""")
+            transport = mockTransport("""{"sentences":[{"trans":"你好"}],"src":"en"}""")
         )
 
     val translated =
@@ -30,10 +30,9 @@ class KtorTranslationPortTest {
   }
 
   @Test
-  fun microsoftClientRequestsTokenThenTranslation() = runTest {
+  fun microsoftClientRequestsTranslationWithoutToken() = runTest {
     val requests = mutableListOf<HttpRequestData>()
-    val transport =
-        mockTransport("token-123", """[{"translations":[{"text":"你好"}]}]""", requests = requests)
+    val transport = mockTransport("""[{"translations":[{"text":"你好"}]}]""", requests = requests)
     val client = MicrosoftTranslationClient(transport)
 
     val translated =
@@ -42,10 +41,10 @@ class KtorTranslationPortTest {
         )
 
     assertEquals("你好", translated)
-    assertEquals("https://edge.microsoft.com/translate/auth", requests[0].url.toString())
+    assertEquals(1, requests.size)
     assertEquals(
-        "https://api-edge.cognitive.microsofttranslator.com/translate",
-        requests[1].url.toString().substringBefore('?'),
+        "https://edge.microsoft.com/translate/translatetext",
+        requests[0].url.toString().substringBefore('?'),
     )
   }
 
