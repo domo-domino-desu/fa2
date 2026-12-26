@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import ddd.ui.foundation.display.SkeletonBlock
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.load_failed
 import fa2.shared.generated.resources.no_displayable_shouts
@@ -30,7 +31,6 @@ import me.domino.fa2.ui.app.navigation.AppScreen
 import me.domino.fa2.ui.app.navigation.goBackHome
 import me.domino.fa2.ui.app.scaffold.UserRouteTopBar
 import me.domino.fa2.ui.components.html.PageCommentsCard
-import me.domino.fa2.ui.components.state.SkeletonBlock
 import me.domino.fa2.ui.components.state.StatusSurface
 import me.domino.fa2.ui.components.state.StatusSurfaceVariant
 import me.domino.fa2.ui.pages.user.UserChildRoute

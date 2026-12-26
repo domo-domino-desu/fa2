@@ -1,11 +1,11 @@
 package me.domino.fa2.ui.pages.settings
 
+import ddd.translation.IndexTranslateModel
+import ddd.translation.TranslationProvider
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import me.domino.fa2.data.settings.AppSettings
-import me.domino.fa2.data.settings.IndexTranslateModel
-import me.domino.fa2.data.settings.TranslationProvider
 
 class IndexTranslateSettingsDraftTest {
   @Test

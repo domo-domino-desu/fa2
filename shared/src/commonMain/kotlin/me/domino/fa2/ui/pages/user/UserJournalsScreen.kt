@@ -31,14 +31,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.display.SkeletonBlock
+import ddd.ui.foundation.semantics.accessibleClickableSummary
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import me.domino.fa2.data.model.JournalSummary
-import me.domino.fa2.ui.components.accessibleClickableSummary
 import me.domino.fa2.ui.components.state.PaginationRetryBar
 import me.domino.fa2.ui.components.state.PaginationRetryDirection
-import me.domino.fa2.ui.components.state.SkeletonBlock
 import me.domino.fa2.ui.components.state.StatusSurface
 import me.domino.fa2.ui.components.state.StatusSurfaceVariant
 import org.jetbrains.compose.resources.stringResource

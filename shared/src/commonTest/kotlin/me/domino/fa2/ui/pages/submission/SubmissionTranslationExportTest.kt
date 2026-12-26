@@ -1,10 +1,10 @@
 package me.domino.fa2.ui.pages.submission
 
+import ddd.translation.TranslationProvider
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.domain.ocr.NormalizedImagePoint
 import me.domino.fa2.ui.components.html.SubmissionDescriptionTranslationStatus
 import me.domino.fa2.ui.components.html.TranslationUiState

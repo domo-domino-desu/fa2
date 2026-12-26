@@ -2,6 +2,9 @@ package me.domino.fa2.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.stringPreferencesKey
+import ddd.translation.IndexTranslateModel
+import ddd.translation.OpenAiTranslationConfig
+import ddd.translation.TranslationProvider
 import eu.anifantakis.lib.ksafe.KSafe
 import kotlin.random.Random
 import kotlin.test.Test

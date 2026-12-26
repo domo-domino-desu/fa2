@@ -19,14 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.semantics.accessibleReadOnlyFieldTrigger
+import ddd.ui.foundation.semantics.presentationOnlySemantics
+import ddd.ui.patterns.paging.PageControls
 import fa2.shared.generated.resources.*
 import me.domino.fa2.domain.submissionviewer.api.WaterfallScrollRequest
 import me.domino.fa2.ui.app.LocalAppSettings
-import me.domino.fa2.ui.components.accessibleReadOnlyFieldTrigger
 import me.domino.fa2.ui.components.platform.PlatformBackHandler
-import me.domino.fa2.ui.components.presentationOnlySemantics
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfall
-import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallPageControls
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallViewportSnapshot
 import me.domino.fa2.ui.components.waterfall.WaterfallLoadingSkeleton
 import me.domino.fa2.ui.components.waterfall.WaterfallRefreshBox
@@ -42,7 +42,7 @@ fun SearchScreen(
     state: SearchUiState,
     actions: SearchScreenActions,
     waterfallState: LazyStaggeredGridState,
-    pageControls: SubmissionWaterfallPageControls? = null,
+    pageControls: PageControls? = null,
     canLoadPreviousPageAtTop: Boolean = false,
     loadingPreviousPage: Boolean = false,
     prependErrorMessage: String? = null,

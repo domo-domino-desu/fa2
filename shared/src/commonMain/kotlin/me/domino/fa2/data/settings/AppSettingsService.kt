@@ -1,5 +1,7 @@
 package me.domino.fa2.data.settings
 
+import ddd.translation.OpenAiTranslationConfig
+import ddd.translation.TranslationProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

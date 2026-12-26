@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import ddd.ui.app.feedback.LocalShowToast
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.series_probe_detect_content_description
 import fa2.shared.generated.resources.series_probe_loading
@@ -17,7 +18,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.domino.fa2.domain.submissionseries.SubmissionSeriesResolvedSeries
 import me.domino.fa2.domain.submissionseries.SubmissionSeriesService
-import me.domino.fa2.ui.components.feedback.LocalShowToast
 import me.domino.fa2.ui.components.html.HtmlBlockTrailingAction
 import me.domino.fa2.ui.components.html.HtmlBlockTrailingActionState
 import me.domino.fa2.ui.components.html.TranslationUiState

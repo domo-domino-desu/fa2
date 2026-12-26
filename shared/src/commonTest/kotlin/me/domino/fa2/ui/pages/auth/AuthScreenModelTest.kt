@@ -1,6 +1,7 @@
 package me.domino.fa2.ui.pages.auth
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import ddd.platform.web.SessionWebViewPort
 import kotlin.random.Random
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -25,7 +26,6 @@ import me.domino.fa2.data.remote.fa.session.CookiePersistence
 import me.domino.fa2.data.remote.fa.session.DefaultAuthSessionController
 import me.domino.fa2.data.remote.fa.session.FaCookiesStorage
 import me.domino.fa2.data.remote.fa.session.PendingFaRouteStore
-import me.domino.fa2.data.remote.fa.session.SessionWebViewPort
 import me.domino.fa2.data.remote.fa.session.UserAgentStorage
 import me.domino.fa2.fake.TestFixtures
 import me.domino.fa2.utils.FaUrls

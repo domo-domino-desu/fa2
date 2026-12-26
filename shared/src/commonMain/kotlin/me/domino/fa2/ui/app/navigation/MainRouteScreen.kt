@@ -2,9 +2,9 @@ package me.domino.fa2.ui.app.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import cafe.adriel.voyager.navigator.CurrentScreen
 import cafe.adriel.voyager.navigator.Navigator
+import ddd.ui.app.navigation.AdaptiveTabScaffold
 import kotlinx.serialization.Serializable
 import me.domino.fa2.ui.pages.browse.BrowseFilterState
 import me.domino.fa2.ui.pages.browse.BrowseRouteScreen
@@ -20,33 +20,32 @@ class MainRouteScreen(
   @Composable
   override fun Content() {
     val controller = LocalFaTabNavigationController.current
-    val stateHolder = rememberSaveableStateHolder()
+
     val selected = controller.selectedTab
 
-    AppScaffold(
+    AdaptiveTabScaffold(
+        destinations = topLevelDestinations(),
+        stateKey = selected,
         currentTopLevelDestination = selected,
         showNavigation = controller.currentDepth == 1,
         onTopLevelDestinationClick = { destination, reselected ->
           if (!reselected) controller.select(destination)
         },
     ) {
-      stateHolder.SaveableStateProvider(selected) {
-        val root =
-            remember(selected) {
-              when (selected) {
-                TopLevelDestination.FEED -> FeedRouteScreen()
-                TopLevelDestination.BROWSE ->
-                    BrowseRouteScreen(BrowseFilterState(), showTopBar = false)
-                TopLevelDestination.SEARCH ->
-                    SearchRouteScreen(initialQuery = "", showTopBar = false)
-                TopLevelDestination.MORE -> MoreRootScreen()
-              }
+      val root =
+          remember(selected) {
+            when (selected) {
+              TopLevelDestination.FEED -> FeedRouteScreen()
+              TopLevelDestination.BROWSE ->
+                  BrowseRouteScreen(BrowseFilterState(), showTopBar = false)
+              TopLevelDestination.SEARCH -> SearchRouteScreen(initialQuery = "", showTopBar = false)
+              TopLevelDestination.MORE -> MoreRootScreen()
             }
-        Navigator(root) { navigator ->
-          controller.register(selected, navigator)
-          controller.updateDepth(selected, navigator.size)
-          CurrentScreen()
-        }
+          }
+      Navigator(root) { navigator ->
+        controller.register(selected, navigator::push)
+        controller.updateDepth(selected, navigator.size)
+        CurrentScreen()
       }
     }
   }

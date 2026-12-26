@@ -23,7 +23,6 @@
   <string name="rollback_saved_settings">Restore saved settings</string>
   <string name="restored_saved_settings">Restored saved settings</string>
   <string name="save_settings">Save settings</string>
-  <string name="set_to_default">Set to default</string>
   <string name="settings_saved">Settings saved</string>
   <string name="settings_unsaved_changes_title">Unsaved settings</string>
   <string name="settings_unsaved_changes_body">You have unsaved changes. Leaving now will discard
@@ -43,7 +42,6 @@
   <string name="close_search_overlay">Close search overlay</string>
   <string name="open_search_overlay">Open search overlay</string>
   <string name="run_search">Run search</string>
-  <string name="clear_search_query">Clear search query</string>
   <string name="open_filters">Open filters</string>
   <string name="close">Close</string>
   <string name="reload">Reload</string>
@@ -59,7 +57,6 @@
   <string name="cloudflare_challenge_body">Complete the challenge and refresh cookies, including
     cf_clearance.</string>
   <string name="cloudflare_challenge_done">I've completed verification</string>
-  <string name="challenge_verifying">Verifying...</string>
   <string name="challenge_validating_result">Validating challenge result...</string>
   <string name="page_blocked">Page blocked</string>
   <string name="load_failed_please_retry">Load failed. Please retry.</string>
@@ -239,17 +236,10 @@
   <string name="shouts">Shouts</string>
   <string name="processing">Processing...</string>
   <string name="chunk_word_limit">Chunk Word Limit</string>
-  <string name="chunk_word_limit_desc">Split long text before translation. Range: %1$d-%2$d</string>
   <string name="max_concurrency">Max Concurrency</string>
-  <string name="max_concurrency_desc">Limit simultaneous translation requests. Range:
-    %1$d-%2$d</string>
   <string name="translation">Translation Features</string>
   <string name="provider">Provider</string>
-  <string name="translation_provider_desc">Choose translation provider</string>
-  <string name="enable_translation">Enable translation</string>
-  <string name="enable_translation_desc">Show translation actions for supported content</string>
   <string name="translation_target_language">Translation Target Language</string>
-  <string name="translation_target_language_desc">Choose translation target language</string>
   <string name="field_translation">Field Translation</string>
   <string name="field_translation_desc">Show translated metadata fields</string>
   <string name="waterfall_min_column_width_dp">Card Width</string>
@@ -259,28 +249,15 @@
   <string name="watch_recommendation_page_size_desc">Number of users returned in one run. Range:
     %1$d-%2$d</string>
   <string name="base_url">Base URL</string>
-  <string name="openai_base_url_desc">Endpoint for an OpenAI-compatible translation API</string>
   <string name="api_key">API Key</string>
-  <string name="openai_api_key_desc">Credential sent to the compatible API provider</string>
   <string name="model">Model</string>
-  <string name="openai_model_desc">Model name used by the compatible API provider</string>
   <string name="prompt_template">Prompt Template</string>
-  <string name="openai_prompt_template_desc">Translation prompt. Supports {INPUT} {TARGET_LANG}
-    {SEPARATOR}</string>
   <string name="prompt_template_variables_hint">Supports {INPUT} {TARGET_LANG} {SEPARATOR}</string>
-  <string name="download_settings">Download</string>
-  <string name="download_save_path">Save Path</string>
   <string name="choose_save_path">Choose save path</string>
-  <string name="download_allow_media_indexing">Allow gallery indexing</string>
-  <string name="download_allow_media_indexing_desc">Allow saved media to appear in system
-    galleries</string>
   <string name="download_subfolder_mode">Subfolder Mode</string>
-  <string name="download_subfolder_mode_desc">Choose the folder grouping mode for downloaded
-    files</string>
   <string name="download_subfolder_mode_flat">Flat</string>
   <string name="download_subfolder_mode_by_username">By username</string>
   <string name="download_file_name_mode">File Name Mode</string>
-  <string name="download_file_name_mode_desc">Choose the naming pattern for saved files</string>
   <string name="download_file_name_mode_id_title">id-title</string>
   <string name="download_file_name_mode_username_id">username-id</string>
   <string name="download_file_name_mode_username_id_title">username-id-title</string>
@@ -313,8 +290,6 @@
     waterfall to the current submission</string>
   <string name="return_to_current_submission_in_waterfall_desc">Restore the list position after
     returning from a detail page</string>
-  <string name="theme_mode_desc">Choose theme mode</string>
-  <string name="app_language_desc">Choose app language</string>
   <string name="show">Show</string>
   <string name="hide">Hide</string>
   <string name="watch">Watch</string>
@@ -325,18 +300,11 @@
   <string name="about_libraries_metadata_source">License and dependency metadata provided by
     AboutLibraries</string>
   <string name="about_description">Third-party FurAffinity client</string>
-  <string name="about_project_address">github</string>
   <string name="about_project_address_url">https://github.com/domo-domino-desu/fa2</string>
   <string name="about_libraries">Open-source libraries</string>
   <string name="about_libraries_summary">View the libraries and licenses used by this app</string>
-  <string name="about_version">Version</string>
-  <string name="about_version_copied">Version copied</string>
-  <string name="about_license">LICENSE</string>
   <string name="about_license_summary">View the full license text</string>
-  <string name="about_export_logs">Export logs</string>
   <string name="about_export_logs_summary">Export the current runtime logs to a text file</string>
-  <string name="about_export_logs_success">Logs exported: %1$s</string>
-  <string name="about_export_logs_failed">Log export failed: %1$s</string>
   <string name="about_log_level">Log level</string>
   <string name="about_log_level_restart_required">Log level saved. Restart the app to apply it.</string>
   <string name="log_level_verbose">Verbose</string>
@@ -403,21 +371,7 @@
   <string name="series_probe_loading">Detecting submission series</string>
   <string name="series_probe_open_first_content_description">Open the first submission in the series</string>
   <string name="series_probe_not_found">No valid submission series was found</string>
-  <string name="waterfall_page_navigation">Page navigation</string>
-  <string name="waterfall_first_page">First</string>
-  <string name="waterfall_previous_page">Prev</string>
-  <string name="waterfall_next_page">Next</string>
-  <string name="waterfall_last_page">Last</string>
-  <string name="waterfall_page_number">Page %1$d</string>
-  <string name="waterfall_page_number_with_total">Page %1$d/%2$d</string>
-  <string name="waterfall_page_number_unknown">Page</string>
-  <string name="jump_to_page">Jump to page</string>
-  <string name="target_page_number">Target page number</string>
-  <string name="target_page_number_with_range">Target page number (1-%1$d)</string>
   <string name="translation_provider_index_translate">IndexTranslate</string>
-  <string name="index_translate_model">IndexTranslate model</string>
-  <string name="index_translate_model_desc">Used for IndexTranslate and when Google translation fails.</string>
-  <string name="search_syntax_help">Search syntax</string>
   <string name="fa_search_syntax_and">AND: every term must match. Spaces between words also mean AND.</string>
   <string name="fa_search_syntax_or">OR: match either term.</string>
   <string name="fa_search_syntax_not">NOT: exclude a term using - or !.</string>

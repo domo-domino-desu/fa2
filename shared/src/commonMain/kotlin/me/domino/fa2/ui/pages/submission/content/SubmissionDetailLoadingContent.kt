@@ -13,10 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.display.SkeletonBlock
 import me.domino.fa2.data.model.SubmissionThumbnail
 import me.domino.fa2.data.settings.BlockedSubmissionPagerMode
 import me.domino.fa2.ui.components.media.ThumbnailImage
-import me.domino.fa2.ui.components.state.SkeletonBlock
 import me.domino.fa2.ui.utils.sanitizeDetailAspectRatio
 
 @Composable

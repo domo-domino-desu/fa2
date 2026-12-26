@@ -1,5 +1,6 @@
 package me.domino.fa2.ui.pages.submission
 
+import ddd.translation.TranslationProvider
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -23,7 +24,6 @@ import kotlinx.coroutines.test.setMain
 import me.domino.fa2.data.model.ResourceResult
 import me.domino.fa2.data.model.Submission
 import me.domino.fa2.data.model.SubmissionThumbnail
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.domain.attachmenttext.AttachmentTextDocument
 import me.domino.fa2.domain.attachmenttext.AttachmentTextProgress
 import me.domino.fa2.domain.ocr.ImageOcrResult

@@ -97,3 +97,4 @@ repomix*
 .repomix*
 local.properties
 **/generated
+/.dependencies/

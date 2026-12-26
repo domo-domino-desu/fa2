@@ -1,13 +1,12 @@
 package me.domino.fa2.ui.app.theme
 
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import ddd.ui.app.AppEnvironment
 import me.domino.fa2.data.settings.ThemeMode
 
 /** 应用主题入口。 */
@@ -42,10 +41,8 @@ fun ProvideFa2Theme(
         ThemeMode.DARK -> true
       }
 
-  MaterialExpressiveTheme(
-      colorScheme = rememberPlatformColorScheme(forceDarkMode),
+  AppEnvironment(
+      forceDarkMode = forceDarkMode,
       content = content,
   )
 }
-
-@Composable internal expect fun rememberPlatformColorScheme(forceDarkMode: Boolean?): ColorScheme

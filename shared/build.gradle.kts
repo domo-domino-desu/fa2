@@ -65,6 +65,9 @@ kotlin {
     val commonMain by getting {
       kotlin.srcDir(generatedAboutMetadataDir)
       dependencies {
+        implementation("ddd.kt:platform")
+        implementation("ddd.kt:translation")
+        implementation("ddd.kt:ui")
         implementation(libs.aboutlibraries.compose.m3)
         implementation(libs.aboutlibraries.core)
         implementation(libs.coil.compose)
@@ -87,7 +90,6 @@ kotlin {
         implementation(libs.ksafe)
         implementation(libs.ksoup)
         implementation(libs.ktor.client.core)
-        implementation(libs.materialyou)
         implementation(libs.room.runtime)
         implementation(libs.voyager.core)
         implementation(libs.voyager.koin)

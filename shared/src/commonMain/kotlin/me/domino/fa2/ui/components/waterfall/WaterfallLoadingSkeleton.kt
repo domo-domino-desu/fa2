@@ -16,8 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.display.SkeletonBlock
 import kotlin.random.Random
-import me.domino.fa2.ui.components.state.SkeletonBlock
 
 /** 通用瀑布流骨架屏。 */
 @Composable

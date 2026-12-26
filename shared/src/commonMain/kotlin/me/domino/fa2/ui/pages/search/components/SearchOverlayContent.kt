@@ -21,6 +21,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ddd.ui.components.forms.FilterDialogTriggerField
+import ddd.ui.components.forms.FilterDropdownField
+import ddd.ui.components.forms.FilterOption
+import ddd.ui.components.forms.FilterOptionGroup
+import ddd.ui.components.forms.GroupedFilterDropdownField
+import ddd.ui.components.forms.GroupedTextPickerDialog
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.launch
 import me.domino.fa2.ui.app.LocalAppI18n
@@ -29,12 +35,6 @@ import me.domino.fa2.ui.app.LocalSearchUiLabelsRepository
 import me.domino.fa2.ui.app.LocalTaxonomyCatalog
 import me.domino.fa2.ui.app.LocalTaxonomyRepository
 import me.domino.fa2.ui.app.scaffold.SearchOverlayTopBar
-import me.domino.fa2.ui.components.forms.FilterDialogTriggerField
-import me.domino.fa2.ui.components.forms.FilterDropdownField
-import me.domino.fa2.ui.components.forms.FilterOption
-import me.domino.fa2.ui.components.forms.FilterOptionGroup
-import me.domino.fa2.ui.components.forms.GroupedFilterDropdownField
-import me.domino.fa2.ui.components.forms.GroupedTextPickerDialog
 import me.domino.fa2.ui.components.forms.toFilterOption
 import me.domino.fa2.ui.components.forms.toFilterOptionGroup
 import me.domino.fa2.ui.i18n.search.SearchUiLabelsRepository

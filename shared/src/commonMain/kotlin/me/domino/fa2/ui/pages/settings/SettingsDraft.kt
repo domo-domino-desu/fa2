@@ -1,15 +1,15 @@
 package me.domino.fa2.ui.pages.settings
 
+import ddd.translation.IndexTranslateModel
+import ddd.translation.OpenAiTranslationConfig
+import ddd.translation.TranslationProvider
 import me.domino.fa2.data.settings.AppSettings
 import me.domino.fa2.data.settings.BlockedSubmissionPagerMode
 import me.domino.fa2.data.settings.BlockedSubmissionWaterfallMode
 import me.domino.fa2.data.settings.DownloadFileNameMode
 import me.domino.fa2.data.settings.DownloadSubfolderMode
-import me.domino.fa2.data.settings.IndexTranslateModel
 import me.domino.fa2.data.settings.MetadataDisplayMode
-import me.domino.fa2.data.settings.OpenAiTranslationConfig
 import me.domino.fa2.data.settings.ThemeMode
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.data.settings.TranslationTargetLanguage
 import me.domino.fa2.data.settings.UiLanguageSetting
 

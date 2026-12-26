@@ -1,5 +1,7 @@
 package me.domino.fa2.data.remote.fa.media
 
+import ddd.platform.media.ImageProgressTracker
+import ddd.platform.media.normalizeProgressKey
 import io.ktor.client.HttpClient
 import io.ktor.client.call.HttpClientCall
 import io.ktor.client.call.save

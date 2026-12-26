@@ -8,11 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ddd.ui.patterns.paging.PageControls
 import me.domino.fa2.data.model.SubmissionThumbnail
 import me.domino.fa2.domain.submissionviewer.api.WaterfallScrollRequest
 import me.domino.fa2.ui.app.LocalAppSettings
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfall
-import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallPageControls
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallViewportSnapshot
 import me.domino.fa2.ui.components.waterfall.WaterfallLoadingSkeleton
 import me.domino.fa2.ui.components.waterfall.WaterfallRefreshBox
@@ -35,7 +35,7 @@ fun FeedScreen(
     /** 外部托管的瀑布流状态。 */
     waterfallState: LazyStaggeredGridState,
     /** 分页导航控件。 */
-    pageControls: SubmissionWaterfallPageControls? = null,
+    pageControls: PageControls? = null,
     /** 顶部是否可加载上一页。 */
     canLoadPreviousPageAtTop: Boolean = false,
     /** 顶部上一页加载状态。 */

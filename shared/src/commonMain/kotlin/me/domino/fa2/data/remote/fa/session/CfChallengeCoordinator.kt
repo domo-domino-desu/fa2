@@ -1,5 +1,6 @@
 package me.domino.fa2.data.remote.fa.session
 
+import ddd.platform.web.SessionWebViewPort
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.StateFlow
 import me.domino.fa2.utils.FaUrls

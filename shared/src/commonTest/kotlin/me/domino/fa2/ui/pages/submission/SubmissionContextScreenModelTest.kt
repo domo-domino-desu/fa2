@@ -1,5 +1,6 @@
 package me.domino.fa2.ui.pages.submission
 
+import ddd.ui.patterns.paging.PaginationKind
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -20,7 +21,6 @@ import me.domino.fa2.domain.submissionviewer.api.SubmissionPageSnapshot
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPaginationKind
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPaginationModel
 import me.domino.fa2.domain.submissionviewer.api.SubmissionSourceAdapter
-import me.domino.fa2.ui.components.waterfall.WaterfallPaginationKind
 import me.domino.fa2.ui.pages.submission.pager.SubmissionContextScreenModel
 import me.domino.fa2.ui.pages.submission.pager.currentWaterfallPageNumber
 import me.domino.fa2.ui.pages.submission.pager.currentWaterfallPageTarget
@@ -471,7 +471,7 @@ class SubmissionContextScreenModelTest {
         )
 
         val controls = assertNotNull(model.snapshot(contextId)?.toWaterfallPageControls())
-        assertEquals(WaterfallPaginationKind.Numbered, controls.paginationKind)
+        assertEquals(PaginationKind.Numbered, controls.paginationKind)
         assertEquals(true, controls.showPreviousPage)
         assertEquals(true, controls.showNextPage)
         assertEquals(true, controls.showFirstPage)
@@ -512,7 +512,7 @@ class SubmissionContextScreenModelTest {
         )
 
         val controls = assertNotNull(model.snapshot(contextId)?.toWaterfallPageControls())
-        assertEquals(WaterfallPaginationKind.Cursor, controls.paginationKind)
+        assertEquals(PaginationKind.Cursor, controls.paginationKind)
         assertEquals(true, controls.showPreviousPage)
         assertFalse(controls.canLoadPreviousPage)
         assertEquals(true, controls.showNextPage)

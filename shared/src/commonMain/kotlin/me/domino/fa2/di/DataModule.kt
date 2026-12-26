@@ -1,5 +1,8 @@
 package me.domino.fa2.di
 
+import ddd.platform.media.ImageProgressTracker
+import ddd.translation.KtorTranslationPort
+import ddd.translation.TranslationPort
 import eu.anifantakis.lib.ksafe.KSafe
 import io.ktor.client.HttpClient
 import me.domino.fa2.data.local.AppDatabase
@@ -26,7 +29,6 @@ import me.domino.fa2.data.remote.fa.journal.JournalsRepository
 import me.domino.fa2.data.remote.fa.listing.SubmissionListingParser
 import me.domino.fa2.data.remote.fa.media.AttachmentDownloadEndpoint
 import me.domino.fa2.data.remote.fa.media.AttachmentDownloadSource
-import me.domino.fa2.data.remote.fa.media.ImageProgressTracker
 import me.domino.fa2.data.remote.fa.media.KtorImageBytesSource
 import me.domino.fa2.data.remote.fa.media.createCachedDownloadHttpClient
 import me.domino.fa2.data.remote.fa.search.SearchRepository
@@ -61,9 +63,7 @@ import me.domino.fa2.data.remote.fa.user.WatchRecommendationUserSource
 import me.domino.fa2.data.remote.fa.watchlist.WatchRecommendationWatchlistSource
 import me.domino.fa2.data.remote.fa.watchlist.WatchlistParser
 import me.domino.fa2.data.remote.fa.watchlist.WatchlistRepository
-import me.domino.fa2.data.remote.translation.KtorTranslationPort
 import me.domino.fa2.data.remote.translation.SubmissionTextTranslationEngine
-import me.domino.fa2.data.remote.translation.TranslationPort
 import me.domino.fa2.data.settings.AppSettingsService
 import me.domino.fa2.data.settings.AppSettingsStore
 import me.domino.fa2.domain.attachmenttext.AttachmentTextService

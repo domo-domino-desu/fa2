@@ -20,10 +20,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import ddd.ui.app.feedback.LocalShowToast
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.copied_to_clipboard
 import me.domino.fa2.data.model.UserContact
-import me.domino.fa2.ui.components.feedback.LocalShowToast
 import me.domino.fa2.ui.components.platform.rememberPlatformTextCopier
 import me.domino.fa2.ui.icons.FaContactIcons
 import me.domino.fa2.utils.logging.FaLog

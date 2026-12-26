@@ -2,6 +2,7 @@ package me.domino.fa2.ui.pages.submission.pager
 
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import ddd.ui.app.feedback.AppFeedbackRequest
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -28,7 +29,6 @@ import me.domino.fa2.domain.ocr.NormalizedImagePoint
 import me.domino.fa2.domain.submissionseries.seriesInitialReadyCount
 import me.domino.fa2.domain.submissionseries.seriesWarmBufferCount
 import me.domino.fa2.domain.submissionviewer.api.SubmissionContextSourceKind
-import me.domino.fa2.ui.components.feedback.AppFeedbackRequest
 import me.domino.fa2.ui.components.html.TranslationUiState
 import me.domino.fa2.ui.components.html.resolveTranslationState
 import me.domino.fa2.ui.i18n.appString

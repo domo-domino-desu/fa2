@@ -1,12 +1,14 @@
 package me.domino.fa2.data.remote.translation
 
+import ddd.translation.TranslationPort
+import ddd.translation.TranslationProvider
+import ddd.translation.TranslationRequest
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import me.domino.fa2.data.settings.AppSettings
 import me.domino.fa2.data.settings.AppSettingsService
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.utils.concurrency.runSuspendCatching
 import me.domino.fa2.utils.html.HtmlTextBlock
 import me.domino.fa2.utils.html.HtmlTextBlockExtractor

@@ -23,9 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.button.ExpressiveButton
+import ddd.ui.foundation.button.ExpressiveFilledTonalButton
+import ddd.ui.patterns.web.SessionWebView
+import ddd.ui.patterns.web.SessionWebViewAdapter
 import fa2.shared.generated.resources.*
-import me.domino.fa2.ui.components.ExpressiveButton
-import me.domino.fa2.ui.components.ExpressiveFilledTonalButton
 import me.domino.fa2.ui.components.state.HardFallbackScreen
 import org.jetbrains.compose.resources.stringResource
 

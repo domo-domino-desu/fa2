@@ -2,6 +2,7 @@ package me.domino.fa2.ui.pages.search
 
 import cafe.adriel.voyager.core.model.StateScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import ddd.ui.components.forms.FilterOption
 import io.ktor.http.decodeURLQueryComponent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +16,6 @@ import me.domino.fa2.data.settings.AppI18nSnapshot
 import me.domino.fa2.data.settings.AppSettingsService
 import me.domino.fa2.data.settings.SystemLanguageProvider
 import me.domino.fa2.data.settings.uiText
-import me.domino.fa2.ui.components.forms.FilterOption
 import me.domino.fa2.ui.i18n.search.SearchUiLabelsRepository
 import me.domino.fa2.ui.i18n.search.SearchUiMetadataKey
 import me.domino.fa2.ui.i18n.search.SearchUiOptionKey

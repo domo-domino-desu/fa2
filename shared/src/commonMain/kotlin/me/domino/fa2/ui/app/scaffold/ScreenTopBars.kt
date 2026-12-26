@@ -21,9 +21,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.button.ExpressiveIconButton
+import ddd.ui.foundation.semantics.accessibilityHeading
 import fa2.shared.generated.resources.*
-import me.domino.fa2.ui.components.ExpressiveIconButton
-import me.domino.fa2.ui.components.accessibilityHeading
 import me.domino.fa2.ui.icons.FaMaterialSymbols
 import org.jetbrains.compose.resources.stringResource
 

@@ -1,5 +1,7 @@
 package me.domino.fa2.ui.pages.submission.pager
 
+import ddd.translation.TranslationProvider
+import ddd.ui.app.feedback.AppFeedbackRequest
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.translation_provider_google
 import fa2.shared.generated.resources.translation_provider_index_translate
@@ -9,8 +11,6 @@ import fa2.shared.generated.resources.translation_provider_switched
 import fa2.shared.generated.resources.translation_switch_provider_and_retry
 import me.domino.fa2.data.settings.AppSettings
 import me.domino.fa2.data.settings.AppSettingsService
-import me.domino.fa2.data.settings.TranslationProvider
-import me.domino.fa2.ui.components.feedback.AppFeedbackRequest
 import me.domino.fa2.ui.i18n.appString
 import me.domino.fa2.utils.concurrency.runSuspendCatching
 import org.jetbrains.compose.resources.StringResource

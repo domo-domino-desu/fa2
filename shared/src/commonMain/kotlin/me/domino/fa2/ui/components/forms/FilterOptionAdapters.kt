@@ -1,5 +1,7 @@
 package me.domino.fa2.ui.components.forms
 
+import ddd.ui.components.forms.FilterOption
+import ddd.ui.components.forms.FilterOptionGroup
 import me.domino.fa2.data.local.taxonomy.FaTaxonomyChoice
 import me.domino.fa2.data.local.taxonomy.FaTaxonomyChoiceGroup
 

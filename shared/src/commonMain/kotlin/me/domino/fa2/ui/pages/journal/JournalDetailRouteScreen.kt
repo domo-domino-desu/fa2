@@ -29,6 +29,7 @@ import cafe.adriel.voyager.core.model.rememberNavigatorScreenModel
 import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import ddd.ui.foundation.display.SkeletonBlock
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -46,7 +47,6 @@ import me.domino.fa2.ui.components.html.HtmlText
 import me.domino.fa2.ui.components.html.TranslatableBlocksCard
 import me.domino.fa2.ui.components.media.AvatarImage
 import me.domino.fa2.ui.components.state.PageStateWrapper
-import me.domino.fa2.ui.components.state.SkeletonBlock
 import me.domino.fa2.ui.pages.submission.series.rememberSubmissionSeriesTrailingActions
 import me.domino.fa2.ui.pages.user.UserChildRoute
 import me.domino.fa2.ui.pages.user.UserRouteScreen

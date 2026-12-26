@@ -16,10 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.button.ExpressiveButton
+import ddd.ui.foundation.button.ExpressiveFilledTonalButton
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.retry
-import me.domino.fa2.ui.components.ExpressiveButton
-import me.domino.fa2.ui.components.ExpressiveFilledTonalButton
 import org.jetbrains.compose.resources.stringResource
 
 internal enum class StatusSurfaceVariant {

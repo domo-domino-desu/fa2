@@ -1,10 +1,5 @@
 package me.domino.fa2.ui.components.waterfall
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,56 +19,47 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.semantics.accessibleClickableSummary
+import ddd.ui.foundation.semantics.uiTestState
+import ddd.ui.patterns.paging.PageControls
+import ddd.ui.patterns.paging.PageJumpFabMenu
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.flow.distinctUntilChanged
 import me.domino.fa2.data.model.SubmissionThumbnail
 import me.domino.fa2.data.settings.BlockedSubmissionWaterfallMode
 import me.domino.fa2.ui.app.LocalTaxonomyCatalog
 import me.domino.fa2.ui.app.LocalTaxonomyRepository
-import me.domino.fa2.ui.components.ExpressiveButton
-import me.domino.fa2.ui.components.ExpressiveTextButton
-import me.domino.fa2.ui.components.accessibleClickableSummary
 import me.domino.fa2.ui.components.media.AvatarImage
 import me.domino.fa2.ui.components.media.ThumbnailImage
 import me.domino.fa2.ui.components.state.PaginationRetryBar
 import me.domino.fa2.ui.components.state.PaginationRetryDirection
-import me.domino.fa2.ui.components.uiTestState
 import me.domino.fa2.ui.icons.FaMaterialSymbols
-import org.jetbrains.compose.resources.stringResource
 
 /** 瀑布流卡片最小宽度。 */
 private const val defaultWaterfallCardMinWidthDp = 220
@@ -90,53 +76,11 @@ private const val maxCardAspectRatio = 2.2f
 /** 投稿卡片默认宽高比。 */
 private const val fallbackCardAspectRatio = 1f
 
-private val waterfallFabMenuButtonHeight = 40.dp
-
-data class SubmissionWaterfallPageControls(
-    val paginationKind: WaterfallPaginationKind? = null,
-    val currentPageNumber: Int? = null,
-    val lastPageNumber: Int? = null,
-    val showFirstPage: Boolean = false,
-    val canLoadFirstPage: Boolean = false,
-    val showPreviousPage: Boolean = false,
-    val canLoadPreviousPage: Boolean = false,
-    val showJumpToPage: Boolean = false,
-    val canJumpToPage: Boolean = false,
-    val showNextPage: Boolean = false,
-    val canLoadNextPage: Boolean = false,
-    val showLastPage: Boolean = false,
-    val canLoadLastPage: Boolean = false,
-    val loading: Boolean = false,
-) {
-  val showPageIndicator: Boolean
-    get() = paginationKind == WaterfallPaginationKind.Numbered
-
-  val hasAnyAction: Boolean
-    get() = showFirstPage || showPreviousPage || showPageIndicator || showNextPage || showLastPage
-}
-
-enum class WaterfallPaginationKind {
-  Cursor,
-  Numbered,
-}
-
 data class SubmissionWaterfallViewportSnapshot(
     val firstVisibleItemIndex: Int,
     val firstVisibleItemScrollOffset: Int,
     val anchorSid: Int?,
 )
-
-private data class SubmissionWaterfallFabAction(
-    val testTag: String,
-    val icon: ImageVector? = null,
-    val label: String? = null,
-    val contentDescription: String,
-    val enabled: Boolean,
-    val onClick: () -> Unit,
-) {
-  val isIconOnly: Boolean
-    get() = icon != null && label == null
-}
 
 /** 通用投稿瀑布流组件。 */
 @Composable
@@ -170,7 +114,7 @@ fun SubmissionWaterfall(
     /** submission item 在整个 grid 中的起始偏移。 */
     itemIndexOffset: Int = 0,
     /** 分页导航控件。 */
-    pageControls: SubmissionWaterfallPageControls? = null,
+    pageControls: PageControls? = null,
     /** 顶部是否可加载上一页。 */
     canLoadPreviousPageAtTop: Boolean = false,
     /** 顶部上一页加载状态。 */
@@ -203,16 +147,9 @@ fun SubmissionWaterfall(
       remember(items) { items.withIndex().associate { (index, item) -> item.id to index } }
   val latestOnViewportChanged = rememberUpdatedState(onViewportChanged)
   val latestOnConsumeScrollRequest = rememberUpdatedState(onConsumeScrollRequest)
-  var navigationExpanded by rememberSaveable { mutableStateOf(false) }
-  var jumpDialogVisible by rememberSaveable { mutableStateOf(false) }
   val prependHeaderVisible =
       canLoadPreviousPageAtTop || loadingPreviousPage || !prependErrorMessage.isNullOrBlank()
   val effectiveItemIndexOffset = itemIndexOffset + if (prependHeaderVisible) 1 else 0
-  var jumpPageInput by
-      rememberSaveable(pageControls?.currentPageNumber) {
-        mutableStateOf(pageControls?.currentPageNumber?.toString().orEmpty())
-      }
-
   LaunchedEffect(items) {
     val validIds = items.map { item -> item.id }.toSet()
     blockedRevealState.keys.retainAll(validIds)
@@ -345,258 +282,15 @@ fun SubmissionWaterfall(
       )
     }
 
-    SubmissionWaterfallPageFab(
+    PageJumpFabMenu(
         controls = pageControls,
-        expanded = navigationExpanded,
-        onExpandedChange = { expanded -> navigationExpanded = expanded },
         onLoadFirstPage = onLoadFirstPage,
         onLoadPreviousPage = onLoadPreviousPage,
-        onOpenJumpDialog = {
-          jumpPageInput = pageControls?.currentPageNumber?.toString().orEmpty()
-          jumpDialogVisible = true
-        },
         onLoadNextPage = onLoadNextPage,
         onLoadLastPage = onLoadLastPage,
+        onJumpToPage = onJumpToPage,
         modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
     )
-
-    if (jumpDialogVisible) {
-      val knownLastPageNumber = pageControls?.lastPageNumber
-      val parsedPageNumber =
-          jumpPageInput.toIntOrNull()?.takeIf { value ->
-            value > 0 && (knownLastPageNumber == null || value <= knownLastPageNumber)
-          }
-      AlertDialog(
-          onDismissRequest = { jumpDialogVisible = false },
-          title = { Text(stringResource(Res.string.jump_to_page)) },
-          text = {
-            OutlinedTextField(
-                value = jumpPageInput,
-                onValueChange = { next -> jumpPageInput = next.filter(Char::isDigit) },
-                label = {
-                  Text(
-                      knownLastPageNumber?.let { pageCount ->
-                        stringResource(Res.string.target_page_number_with_range, pageCount)
-                      } ?: stringResource(Res.string.target_page_number)
-                  )
-                },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("page-input"),
-            )
-          },
-          confirmButton = {
-            ExpressiveButton(
-                modifier = Modifier.testTag("page-confirm"),
-                onClick = {
-                  parsedPageNumber?.let { pageNumber ->
-                    onJumpToPage?.invoke(pageNumber)
-                    jumpDialogVisible = false
-                  }
-                },
-                enabled = parsedPageNumber != null,
-            ) {
-              Text(stringResource(Res.string.confirm))
-            }
-          },
-          dismissButton = {
-            ExpressiveTextButton(onClick = { jumpDialogVisible = false }) {
-              Text(stringResource(Res.string.cancel))
-            }
-          },
-      )
-    }
-  }
-}
-
-@Composable
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private fun SubmissionWaterfallPageFab(
-    controls: SubmissionWaterfallPageControls?,
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    onLoadFirstPage: (() -> Unit)?,
-    onLoadPreviousPage: (() -> Unit)?,
-    onOpenJumpDialog: (() -> Unit)?,
-    onLoadNextPage: (() -> Unit)?,
-    onLoadLastPage: (() -> Unit)?,
-    modifier: Modifier = Modifier,
-) {
-  val effectiveControls = controls?.takeIf { it.hasAnyAction } ?: return
-  val actions = buildList {
-    if (effectiveControls.showFirstPage) {
-      add(
-          SubmissionWaterfallFabAction(
-              icon = FaMaterialSymbols.Outlined.VerticalAlignTop,
-              testTag = "page-first",
-              contentDescription = stringResource(Res.string.waterfall_first_page),
-              enabled = effectiveControls.canLoadFirstPage && !effectiveControls.loading,
-              onClick = { onLoadFirstPage?.invoke() },
-          )
-      )
-    }
-    if (effectiveControls.showPreviousPage) {
-      add(
-          SubmissionWaterfallFabAction(
-              icon = FaMaterialSymbols.Outlined.ArrowUpwardAlt,
-              testTag = "page-previous",
-              contentDescription = stringResource(Res.string.waterfall_previous_page),
-              enabled = effectiveControls.canLoadPreviousPage && !effectiveControls.loading,
-              onClick = { onLoadPreviousPage?.invoke() },
-          )
-      )
-    }
-    if (effectiveControls.showPageIndicator) {
-      val currentPageNumber = effectiveControls.currentPageNumber
-      val lastPageNumber = effectiveControls.lastPageNumber
-      val description =
-          when {
-            currentPageNumber != null && lastPageNumber != null ->
-                stringResource(
-                    Res.string.waterfall_page_number_with_total,
-                    currentPageNumber,
-                    lastPageNumber,
-                )
-            currentPageNumber != null ->
-                stringResource(Res.string.waterfall_page_number, currentPageNumber)
-            else -> stringResource(Res.string.waterfall_page_number_unknown)
-          }
-      add(
-          SubmissionWaterfallFabAction(
-              label =
-                  when {
-                    currentPageNumber != null ->
-                        stringResource(Res.string.waterfall_page_number, currentPageNumber)
-                    else -> stringResource(Res.string.waterfall_page_number_unknown)
-                  },
-              testTag = "page-current",
-              contentDescription = description,
-              enabled =
-                  effectiveControls.showJumpToPage &&
-                      effectiveControls.canJumpToPage &&
-                      !effectiveControls.loading,
-              onClick = { onOpenJumpDialog?.invoke() },
-          )
-      )
-    }
-    if (effectiveControls.showNextPage) {
-      add(
-          SubmissionWaterfallFabAction(
-              icon = FaMaterialSymbols.Outlined.ArrowDownwardAlt,
-              testTag = "page-next",
-              contentDescription = stringResource(Res.string.waterfall_next_page),
-              enabled = effectiveControls.canLoadNextPage && !effectiveControls.loading,
-              onClick = { onLoadNextPage?.invoke() },
-          )
-      )
-    }
-    if (effectiveControls.showLastPage) {
-      add(
-          SubmissionWaterfallFabAction(
-              icon = FaMaterialSymbols.Outlined.VerticalAlignBottom,
-              testTag = "page-last",
-              contentDescription = stringResource(Res.string.waterfall_last_page),
-              enabled = effectiveControls.canLoadLastPage && !effectiveControls.loading,
-              onClick = { onLoadLastPage?.invoke() },
-          )
-      )
-    }
-  }
-  FloatingActionButtonMenu(
-      expanded = expanded,
-      modifier =
-          modifier.testTag("page-menu").semantics {
-            uiTestState =
-                "page=${effectiveControls.currentPageNumber};last=${effectiveControls.lastPageNumber};loading=${effectiveControls.loading};expanded=$expanded"
-          },
-      button = {
-        ToggleFloatingActionButton(
-            modifier = Modifier.testTag("page-toggle"),
-            checked = expanded,
-            onCheckedChange = onExpandedChange,
-        ) {
-          Icon(
-              imageVector =
-                  if (checkedProgress >= 0.5f) FaMaterialSymbols.Filled.Close
-                  else FaMaterialSymbols.Filled.Add,
-              contentDescription = stringResource(Res.string.waterfall_page_navigation),
-          )
-        }
-      },
-  ) {
-    actions.forEach { action ->
-      val containerColor =
-          if (action.enabled) {
-            MaterialTheme.colorScheme.primaryContainer
-          } else {
-            MaterialTheme.colorScheme.onSurface
-                .copy(alpha = 0.12f)
-                .compositeOver(MaterialTheme.colorScheme.surface)
-          }
-      val contentColor =
-          if (action.enabled) {
-            MaterialTheme.colorScheme.onPrimaryContainer
-          } else {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-          }
-      if (action.isIconOnly) {
-        AnimatedVisibility(
-            visible = expanded,
-            enter = fadeIn() + scaleIn(),
-            exit = fadeOut() + scaleOut(),
-        ) {
-          Surface(
-              onClick = { action.onClick() },
-              enabled = action.enabled,
-              modifier =
-                  Modifier.testTag(action.testTag).size(waterfallFabMenuButtonHeight).semantics {
-                    contentDescription = action.contentDescription
-                  },
-              shape = CircleShape,
-              color = containerColor,
-              contentColor = contentColor,
-              tonalElevation = 0.dp,
-              shadowElevation = 0.dp,
-          ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-              action.icon?.let { icon -> Icon(imageVector = icon, contentDescription = null) }
-            }
-          }
-        }
-      } else {
-        AnimatedVisibility(
-            visible = expanded,
-            enter = fadeIn() + scaleIn(),
-            exit = fadeOut() + scaleOut(),
-        ) {
-          Surface(
-              onClick = { action.onClick() },
-              enabled = action.enabled,
-              modifier =
-                  Modifier.testTag(action.testTag).semantics {
-                    contentDescription = action.contentDescription
-                  },
-              shape = RoundedCornerShape(waterfallFabMenuButtonHeight / 2),
-              color = containerColor,
-              contentColor = contentColor,
-              tonalElevation = 0.dp,
-              shadowElevation = 0.dp,
-          ) {
-            Box(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-              action.label?.let { label ->
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                )
-              }
-            }
-          }
-        }
-      }
-    }
   }
 }
 

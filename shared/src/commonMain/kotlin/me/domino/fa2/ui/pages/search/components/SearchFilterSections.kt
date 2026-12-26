@@ -15,9 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import me.domino.fa2.ui.components.accessibilityHeading
-import me.domino.fa2.ui.components.accessibleToggleRow
-import me.domino.fa2.ui.components.presentationOnlySemantics
+import ddd.ui.foundation.semantics.accessibilityHeading
+import ddd.ui.foundation.semantics.accessibleToggleRow
+import ddd.ui.foundation.semantics.presentationOnlySemantics
 import me.domino.fa2.ui.pages.search.SearchGender
 
 private data class GenderOption(val gender: SearchGender, val label: String, val checked: Boolean)

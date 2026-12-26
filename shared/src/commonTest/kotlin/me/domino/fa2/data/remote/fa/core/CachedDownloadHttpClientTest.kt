@@ -1,6 +1,7 @@
 package me.domino.fa2.data.remote.fa.core
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import ddd.platform.media.ImageProgressTracker
 import io.ktor.client.call.body
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -14,7 +15,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
 import me.domino.fa2.data.local.KeyValueStorage
-import me.domino.fa2.data.remote.fa.media.ImageProgressTracker
 import me.domino.fa2.data.remote.fa.media.createCachedDownloadHttpClient
 import me.domino.fa2.data.remote.fa.session.CookiePersistence
 import me.domino.fa2.data.remote.fa.session.FaCookiesStorage

@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import me.domino.fa2.ui.components.accessibleClickableSummary
+import ddd.ui.foundation.semantics.accessibleClickableSummary
 
 @Composable
 internal fun SubmissionInfoMetricChip(metric: SubmissionInfoMetric) {

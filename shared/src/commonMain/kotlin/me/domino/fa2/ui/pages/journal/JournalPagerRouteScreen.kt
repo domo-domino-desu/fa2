@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.model.rememberNavigatorScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import ddd.ui.foundation.semantics.uiTestState
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.no_content
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -39,7 +40,6 @@ import me.domino.fa2.data.remote.fa.journal.JournalsRepository
 import me.domino.fa2.ui.app.navigation.AppScreen
 import me.domino.fa2.ui.app.navigation.goBackHome
 import me.domino.fa2.ui.app.scaffold.JournalDetailRouteTopBar
-import me.domino.fa2.ui.components.uiTestState
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 

@@ -14,9 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.semantics.accessibleClickableSummary
 import me.domino.fa2.ui.app.LocalAppI18n
 import me.domino.fa2.ui.app.LocalSearchUiLabelsRepository
-import me.domino.fa2.ui.components.accessibleClickableSummary
 import me.domino.fa2.ui.i18n.search.SearchUiMetadataKey
 
 @OptIn(ExperimentalLayoutApi::class)

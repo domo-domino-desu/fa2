@@ -1,12 +1,12 @@
 package me.domino.fa2.ui.pages.submission.pager
 
+import ddd.ui.patterns.paging.PageControls
+import ddd.ui.patterns.paging.PaginationKind
 import me.domino.fa2.domain.submissionviewer.api.SubmissionContextSnapshot
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPageTarget
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPaginationKind
 import me.domino.fa2.domain.submissionviewer.api.isDirectNextOf
 import me.domino.fa2.domain.submissionviewer.api.isDirectPreviousOf
-import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallPageControls
-import me.domino.fa2.ui.components.waterfall.WaterfallPaginationKind
 
 internal fun SubmissionContextSnapshot.pageNumberForSid(sid: Int?): Int? {
   if (sid == null) return null
@@ -71,7 +71,7 @@ internal fun SubmissionContextSnapshot.cachedNextPageTarget(
   }
 }
 
-internal fun SubmissionContextSnapshot.toWaterfallPageControls(): SubmissionWaterfallPageControls? {
+internal fun SubmissionContextSnapshot.toWaterfallPageControls(): PageControls? {
   val currentPageNumber = currentWaterfallPageNumber()
   val currentTarget = currentWaterfallPageTarget()
   val cachedPreviousTarget = currentTarget?.let { target -> cachedPreviousPageTarget(target) }
@@ -91,11 +91,11 @@ internal fun SubmissionContextSnapshot.toWaterfallPageControls(): SubmissionWate
             else -> false
           }
   val controls =
-      SubmissionWaterfallPageControls(
+      PageControls(
           paginationKind =
               when (paginationModel.kind) {
-                SubmissionPaginationKind.CURSOR -> WaterfallPaginationKind.Cursor
-                SubmissionPaginationKind.NUMBERED -> WaterfallPaginationKind.Numbered
+                SubmissionPaginationKind.CURSOR -> PaginationKind.Cursor
+                SubmissionPaginationKind.NUMBERED -> PaginationKind.Numbered
                 null -> null
               },
           currentPageNumber = currentPageNumber,

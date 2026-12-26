@@ -16,10 +16,10 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
+import ddd.ui.foundation.semantics.UiTestState
 import java.io.File
 import java.security.MessageDigest
 import kotlinx.coroutines.delay
-import me.domino.fa2.ui.components.UiTestState
 
 /** Suspending tests run on Tao's composition dispatcher; the native event loop stays responsive. */
 internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {

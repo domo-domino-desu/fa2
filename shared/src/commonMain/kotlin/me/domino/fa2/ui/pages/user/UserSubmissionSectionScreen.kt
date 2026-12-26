@@ -32,6 +32,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ddd.ui.patterns.paging.PageControls
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -42,7 +43,6 @@ import me.domino.fa2.domain.submissionviewer.api.WaterfallScrollRequest
 import me.domino.fa2.ui.components.state.StatusSurface
 import me.domino.fa2.ui.components.state.StatusSurfaceVariant
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfall
-import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallPageControls
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallViewportSnapshot
 import me.domino.fa2.ui.components.waterfall.WaterfallLoadingSkeleton
 import me.domino.fa2.ui.components.waterfall.WaterfallRefreshBox
@@ -83,7 +83,7 @@ internal fun UserSubmissionSectionScreen(
     /** 外部托管滚动状态（可选）。 */
     waterfallState: LazyStaggeredGridState = rememberLazyStaggeredGridState(),
     /** 分页导航控件。 */
-    pageControls: SubmissionWaterfallPageControls? = null,
+    pageControls: PageControls? = null,
     /** 顶部是否可加载上一页。 */
     canLoadPreviousPageAtTop: Boolean = false,
     /** 顶部上一页加载状态。 */

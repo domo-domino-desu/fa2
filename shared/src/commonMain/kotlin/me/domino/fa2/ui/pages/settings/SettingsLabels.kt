@@ -1,11 +1,11 @@
 package me.domino.fa2.ui.pages.settings
 
 import androidx.compose.runtime.Composable
+import ddd.translation.TranslationProvider
 import fa2.shared.generated.resources.*
 import me.domino.fa2.data.settings.DownloadFileNameMode
 import me.domino.fa2.data.settings.DownloadSubfolderMode
 import me.domino.fa2.data.settings.ThemeMode
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.data.settings.TranslationTargetLanguage
 import me.domino.fa2.data.settings.UiLanguageSetting
 import org.jetbrains.compose.resources.stringResource

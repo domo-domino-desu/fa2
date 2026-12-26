@@ -1,8 +1,8 @@
 package me.domino.fa2.ui.pages.submission.translation
 
+import ddd.translation.TranslationProvider
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import me.domino.fa2.data.settings.TranslationProvider
 import me.domino.fa2.ui.components.html.SubmissionDescriptionTranslationStatus
 import me.domino.fa2.ui.components.html.TranslationUiState
 import me.domino.fa2.ui.components.html.variantOf

@@ -31,9 +31,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.display.SkeletonBlock
 import fa2.shared.generated.resources.*
 import me.domino.fa2.ui.components.html.HtmlText
-import me.domino.fa2.ui.components.state.SkeletonBlock
 import me.domino.fa2.ui.components.state.StatusSurface
 import me.domino.fa2.ui.components.state.StatusSurfaceVariant
 import me.domino.fa2.ui.components.user.UserHeaderSummaryCard

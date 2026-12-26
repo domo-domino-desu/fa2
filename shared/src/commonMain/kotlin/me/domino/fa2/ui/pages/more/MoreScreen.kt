@@ -20,15 +20,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ddd.ui.components.settings.SettingsGroup
+import ddd.ui.components.settings.SettingsListItem
+import ddd.ui.foundation.button.ExpressiveButton
+import ddd.ui.foundation.button.ExpressiveIconButton
+import ddd.ui.foundation.button.ExpressiveTextButton
 import fa2.shared.generated.resources.*
 import me.domino.fa2.data.model.User
-import me.domino.fa2.ui.components.ExpressiveButton
-import me.domino.fa2.ui.components.ExpressiveIconButton
-import me.domino.fa2.ui.components.ExpressiveTextButton
 import me.domino.fa2.ui.components.user.UserHeaderSummaryCard
 import me.domino.fa2.ui.icons.FaMaterialSymbols
-import me.domino.fa2.ui.pages.settings.components.SettingsGroup
-import me.domino.fa2.ui.pages.settings.components.SettingsListItem
 import me.domino.fa2.ui.pages.user.UserHeaderNavigationActions
 import org.jetbrains.compose.resources.stringResource
 

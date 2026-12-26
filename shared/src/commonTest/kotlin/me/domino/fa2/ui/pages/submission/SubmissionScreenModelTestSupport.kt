@@ -1,6 +1,8 @@
 package me.domino.fa2.ui.pages.submission
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import ddd.translation.TranslationPort
+import ddd.translation.TranslationRequest
 import eu.anifantakis.lib.ksafe.KSafe
 import kotlin.random.Random
 import kotlinx.coroutines.runBlocking
@@ -10,8 +12,6 @@ import me.domino.fa2.data.model.ResourceResult
 import me.domino.fa2.data.model.Submission
 import me.domino.fa2.data.model.SubmissionThumbnail
 import me.domino.fa2.data.remote.translation.SubmissionTextTranslationEngine
-import me.domino.fa2.data.remote.translation.TranslationPort
-import me.domino.fa2.data.remote.translation.TranslationRequest
 import me.domino.fa2.data.settings.AppSettingsService
 import me.domino.fa2.domain.attachmenttext.AttachmentTextDocument
 import me.domino.fa2.domain.attachmenttext.AttachmentTextProgress

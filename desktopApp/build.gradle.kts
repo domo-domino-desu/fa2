@@ -43,6 +43,7 @@ kotlin {
 
     val desktopTest by getting {
       dependencies {
+        implementation("ddd.kt:ui")
         implementation(kotlin("test"))
         implementation(compose.desktop.currentOs)
       }

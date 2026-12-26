@@ -1,6 +1,7 @@
 package me.domino.fa2.ui.pages.submission.pager
 
 import co.touchlab.kermit.Logger
+import ddd.ui.app.feedback.AppFeedbackRequest
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.cloudflare_challenge_title
 import fa2.shared.generated.resources.favorite_submitted_but_refresh_failed
@@ -14,7 +15,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import me.domino.fa2.data.model.ResourceResult
 import me.domino.fa2.data.model.Submission
-import me.domino.fa2.ui.components.feedback.AppFeedbackRequest
 import me.domino.fa2.ui.i18n.appString
 import me.domino.fa2.ui.pages.submission.content.SubmissionDetailUiState
 import me.domino.fa2.utils.FaUrls

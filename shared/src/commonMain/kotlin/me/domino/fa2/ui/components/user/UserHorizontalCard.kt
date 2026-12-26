@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.semantics.accessibleClickableSummary
 import me.domino.fa2.data.model.WatchlistUser
-import me.domino.fa2.ui.components.accessibleClickableSummary
 import me.domino.fa2.ui.components.media.AvatarImage
 
 @Composable

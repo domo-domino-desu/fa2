@@ -31,6 +31,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import ddd.ui.components.forms.FilterDialogTriggerField
+import ddd.ui.components.forms.FilterDropdownField
+import ddd.ui.components.forms.FilterOption
+import ddd.ui.components.forms.FilterOptionGroup
+import ddd.ui.components.forms.GroupedFilterDropdownField
+import ddd.ui.components.forms.GroupedTextPickerDialog
+import ddd.ui.foundation.semantics.accessibilityHeading
+import ddd.ui.foundation.semantics.accessibleToggleRow
+import ddd.ui.foundation.semantics.presentationOnlySemantics
+import ddd.ui.patterns.paging.PageControls
 import fa2.shared.generated.resources.*
 import kotlinx.coroutines.launch
 import me.domino.fa2.data.model.SubmissionThumbnail
@@ -44,20 +54,10 @@ import me.domino.fa2.ui.app.LocalSearchUiLabelsRepository
 import me.domino.fa2.ui.app.LocalTaxonomyCatalog
 import me.domino.fa2.ui.app.LocalTaxonomyRepository
 import me.domino.fa2.ui.app.scaffold.BrowseFilterOverlayTopBar
-import me.domino.fa2.ui.components.accessibilityHeading
-import me.domino.fa2.ui.components.accessibleToggleRow
-import me.domino.fa2.ui.components.forms.FilterDialogTriggerField
-import me.domino.fa2.ui.components.forms.FilterDropdownField
-import me.domino.fa2.ui.components.forms.FilterOption
-import me.domino.fa2.ui.components.forms.FilterOptionGroup
-import me.domino.fa2.ui.components.forms.GroupedFilterDropdownField
-import me.domino.fa2.ui.components.forms.GroupedTextPickerDialog
 import me.domino.fa2.ui.components.forms.toFilterOption
 import me.domino.fa2.ui.components.forms.toFilterOptionGroup
 import me.domino.fa2.ui.components.platform.PlatformBackHandler
-import me.domino.fa2.ui.components.presentationOnlySemantics
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfall
-import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallPageControls
 import me.domino.fa2.ui.components.waterfall.SubmissionWaterfallViewportSnapshot
 import me.domino.fa2.ui.components.waterfall.WaterfallLoadingSkeleton
 import me.domino.fa2.ui.components.waterfall.WaterfallRefreshBox
@@ -85,7 +85,7 @@ fun BrowseScreen(
     onLastVisibleIndexChanged: (Int) -> Unit,
     onRetryLoadMore: () -> Unit,
     waterfallState: LazyStaggeredGridState,
-    pageControls: SubmissionWaterfallPageControls? = null,
+    pageControls: PageControls? = null,
     canLoadPreviousPageAtTop: Boolean = false,
     loadingPreviousPage: Boolean = false,
     prependErrorMessage: String? = null,

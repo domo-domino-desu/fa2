@@ -27,6 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ddd.ui.foundation.button.ExpressiveButton
+import ddd.ui.foundation.button.ExpressiveIconButton
+import ddd.ui.foundation.button.ExpressiveTextButton
 import fa2.shared.generated.resources.Res
 import fa2.shared.generated.resources.api_key
 import fa2.shared.generated.resources.app_language
@@ -64,9 +67,6 @@ import kotlinx.coroutines.launch
 import me.domino.fa2.data.settings.AppSettings
 import me.domino.fa2.data.settings.AppSettingsService
 import me.domino.fa2.ui.app.scaffold.SettingsRouteTopBar
-import me.domino.fa2.ui.components.ExpressiveButton
-import me.domino.fa2.ui.components.ExpressiveIconButton
-import me.domino.fa2.ui.components.ExpressiveTextButton
 import me.domino.fa2.ui.components.platform.PlatformBackHandler
 import me.domino.fa2.ui.i18n.appString
 import me.domino.fa2.ui.icons.FaMaterialSymbols
