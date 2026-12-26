@@ -449,6 +449,16 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
     until("page-ready") { state("page-menu").contains("loading=false") }
   }
 
+  // Profile headers and gallery folders can occupy the entire viewport after a page jump.
+  private suspend fun revealPageContent() {
+    if (probe(1) { contentFingerprint().isNotEmpty() }) return
+    repeat(8) {
+      scroll()
+      if (contentFingerprint().isNotEmpty()) return
+    }
+    error("No live cards visible after scrolling past the gallery header")
+  }
+
   suspend fun pagination(jump: Boolean = true) {
     fun page(): Int? =
         Regex("page=(\\d+)").find(state("page-menu"))?.groupValues?.get(1)?.toIntOrNull()
@@ -464,10 +474,12 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
       expandPages(false)
     }
     val originalPage = if (jump) checkNotNull(page()) else 0
-    until("initial-live-content") { contentFingerprint().isNotEmpty() }
+    revealPageContent()
     val originalContent = contentFingerprint()
     click("page-next")
     expandPages(jump)
+    if (jump) until("next-page-ready") { page()?.let { it > originalPage } == true }
+    revealPageContent()
     until("next-page-and-content") {
       (!jump || page()?.let { it > originalPage } == true) &&
           contentFingerprint().let { it.isNotEmpty() && it != originalContent }
@@ -480,6 +492,7 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
       scrollToStart()
       expandPages(false)
     }
+    if (!jump) revealPageContent()
     until("previous-page-restored") {
       if (jump) page() == originalPage else contentFingerprint() == originalContent
     }
