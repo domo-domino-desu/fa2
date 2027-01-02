@@ -131,6 +131,7 @@ private suspend fun discoverUserSection(
 ) {
   ui.root()
   ui.click("nav-browse")
+  // Returning already restores Browse. Reselecting its tab resets the list to the top.
   repeat(12) {
     openSubmission(ui)
     ui.reveal("detail-author", "detail-scroll")
@@ -139,7 +140,6 @@ private suspend fun discoverUserSection(
     if (section == "followers" && ui.find("browse-list") != null) ui.scrollToStart()
     if (!ui.probe { ui.find("user-$section") != null }) {
       ui.root()
-      ui.click("nav-browse")
       ui.scroll()
       return@repeat
     }
@@ -186,7 +186,6 @@ private suspend fun discoverUserSection(
       return
     }
     ui.root()
-    ui.click("nav-browse")
     ui.scroll()
   }
   error("No suitable live content for required user section: $section")

@@ -1,5 +1,7 @@
 # FA2：Material Design 3 Expressive 风格的第三方 FurAffinity 客户端
 
+[![Release](https://img.shields.io/github/v/release/domo-domino-desu/fa2?label=release)](https://github.com/domo-domino-desu/fa2/releases/latest) [![Android Build and Release](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml/badge.svg?branch=main)](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml?query=branch%3Amain) [![APK v1.0.2 · 23.63 MiB](https://img.shields.io/badge/APK%20v1.0.2-23.63%20MiB-0078D4)](https://github.com/domo-domino-desu/fa2/releases/tag/v1.0.2)
+
 ## 警告
 
 - 本 App 与 FurAffinity 官方并无任何联系，使用此 App 可能会违反 FurAffinity 的使用条款而被封禁账户，请自行评估风险。
