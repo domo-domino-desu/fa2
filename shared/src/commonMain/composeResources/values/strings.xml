@@ -63,7 +63,7 @@
   <string name="loading_account_info">Loading account info...</string>
   <string name="account_center">Account Center</string>
   <string name="following_more_summary">Open the users this account is following</string>
-  <string name="following_recommendation">Follow Recommendation Features</string>
+  <string name="following_recommendation">Follow Recommendations</string>
   <string name="following_recommendation_description">Randomly sample people you follow, then find
     the users they commonly follow.</string>
   <string name="following_recommendation_action">Start recommending</string>
