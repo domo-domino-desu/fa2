@@ -284,7 +284,6 @@
   <string name="about_thanks">感谢</string>
   <string name="about_acknowledgements_furaffinity_app">FurAffinityApp</string>
   <string name="about_acknowledgements_transfur_bar">百度贴吧Transfur吧</string>
-  <string name="about_acknowledgements_anthropic_claude">Anthropic Claude</string>
   <string name="about_acknowledgements_openai_codex">OpenAI Codex</string>
   <string name="interrupted_loading">加载中断</string>
   <string name="missing_tag_block_credentials">缺少标签屏蔽凭据</string>

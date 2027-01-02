@@ -34,7 +34,6 @@ import ddd.ui.foundation.semantics.accessibleClickableSummary
 import ddd.ui.screens.about.AboutActionItem
 import ddd.ui.screens.about.AboutScreen
 import fa2.shared.generated.resources.Res
-import fa2.shared.generated.resources.about_acknowledgements_anthropic_claude
 import fa2.shared.generated.resources.about_acknowledgements_furaffinity_app
 import fa2.shared.generated.resources.about_acknowledgements_openai_codex
 import fa2.shared.generated.resources.about_acknowledgements_transfur_bar
@@ -222,11 +221,6 @@ private fun ThanksSection(onOpenFurAffinityApp: () -> Unit) {
                 .accessibleClickableSummary(
                     title = stringResource(Res.string.about_acknowledgements_furaffinity_app)
                 ),
-    )
-    Text(
-        text = stringResource(Res.string.about_acknowledgements_anthropic_claude),
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Text(
         text = stringResource(Res.string.about_acknowledgements_openai_codex),

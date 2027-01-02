@@ -28,6 +28,7 @@
 - 百度贴吧 Transfur 吧
 - [Ceylo/FurAffinityApp](https://github.com/Ceylo/FurAffinityApp) 提供了大部分功能的参考实现。
 - OpenAI ChatGPT / Codex
+- Google Gemini / Antigravity
 
 ## LICENSE
 
@@ -61,9 +62,10 @@
 
 ## Credits
 
-- Baidu Tieba /Transfur/
+- Baidu Tieba r/Transfur
 - [Ceylo/FurAffinityApp](https://github.com/Ceylo/FurAffinityApp), which provided reference implementations for most features
 - OpenAI ChatGPT / Codex
+- Google Gemini / Antigravity
 
 ## License
 
