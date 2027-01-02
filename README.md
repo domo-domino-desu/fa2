@@ -1,6 +1,6 @@
 # FA2：Material Design 3 Expressive 风格的第三方 FurAffinity 客户端
 
-[![Release](https://img.shields.io/github/v/release/domo-domino-desu/fa2?label=release)](https://github.com/domo-domino-desu/fa2/releases/latest) [![Android Build and Release](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml/badge.svg?branch=main)](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml?query=branch%3Amain) [![APK v1.0.2 · 23.63 MiB](https://img.shields.io/badge/APK%20v1.0.2-23.63%20MiB-0078D4)](https://github.com/domo-domino-desu/fa2/releases/tag/v1.0.2)
+[![Release](https://img.shields.io/github/v/release/domo-domino-desu/fa2?label=release)](https://github.com/domo-domino-desu/fa2/releases/latest) [![Android Build and Release](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml/badge.svg?branch=main)](https://github.com/domo-domino-desu/fa2/actions/workflows/android-release.yml?query=branch%3Amain) [![APK size](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fdomo-domino-desu%2Ffa2%2Freleases%2Flatest%2Fdownload%2Fapk-size.json&query=%24.message&label=APK&color=0078D4)](https://github.com/domo-domino-desu/fa2/releases/latest/download/androidApp-release.apk)
 
 ## 警告
 
