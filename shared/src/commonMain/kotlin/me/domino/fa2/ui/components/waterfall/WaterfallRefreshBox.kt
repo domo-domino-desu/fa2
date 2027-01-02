@@ -9,6 +9,9 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import ddd.ui.foundation.semantics.uiTestState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,12 +25,15 @@ fun WaterfallRefreshBox(
   val pullToRefreshState = rememberPullToRefreshState()
   Box(
       modifier =
-          modifier.pullToRefresh(
-              state = pullToRefreshState,
-              isRefreshing = refreshing,
-              enabled = enabled,
-              onRefresh = onRefresh,
-          )
+          modifier
+              .testTag("waterfall-refresh")
+              .semantics { uiTestState = "refreshing=$refreshing" }
+              .pullToRefresh(
+                  state = pullToRefreshState,
+                  isRefreshing = refreshing,
+                  enabled = enabled,
+                  onRefresh = onRefresh,
+              )
   ) {
     content()
     if (enabled || refreshing) {

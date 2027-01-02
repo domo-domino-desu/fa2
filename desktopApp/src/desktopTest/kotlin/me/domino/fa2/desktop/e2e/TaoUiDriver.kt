@@ -185,10 +185,10 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
     return checkNotNull(find(tag))
   }
 
-  suspend fun click(tag: String) {
+  suspend fun click(tag: String, settle: Boolean = true) {
     get(tag)
     until("enabled:$tag") { find(tag)?.config?.contains(SemanticsProperties.Disabled) == false }
-    clickNode(checkNotNull(find(tag)), "click:$tag")
+    clickNode(checkNotNull(find(tag)), "click:$tag", settle)
   }
 
   fun enabled(tag: String): Boolean {
@@ -244,7 +244,7 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
     }
   }
 
-  private suspend fun clickNode(node: SemanticsNode, description: String) {
+  private suspend fun clickNode(node: SemanticsNode, description: String, settle: Boolean = true) {
     step = description
     check(node.config.getOrNull(SemanticsProperties.Disabled) == null) {
       "E2E disabled control: $description"
@@ -259,6 +259,7 @@ internal class TaoUiDriver(private val adapter: TaoSceneAdapter) {
       delay(35)
       pointer(PointerEventType.Release, point)
     }
+    if (!settle) return
     delay(350)
     settleFrames()
   }

@@ -17,6 +17,7 @@ import me.domino.fa2.domain.submissionviewer.api.SubmissionContextSourceKind
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPageSnapshot
 import me.domino.fa2.domain.submissionviewer.api.WaterfallViewportState
 import me.domino.fa2.ui.app.navigation.AppScreen
+import me.domino.fa2.ui.app.navigation.HandleTabReselection
 import me.domino.fa2.ui.components.state.PageStateWrapper
 import me.domino.fa2.ui.pages.submission.SubmissionRouteScreen
 import me.domino.fa2.ui.pages.submission.pager.SubmissionContextScreenModel
@@ -53,6 +54,7 @@ class FeedRouteScreen : AppScreen {
             initialFirstVisibleItemIndex = initialViewport.firstVisibleItemIndex,
             initialFirstVisibleItemScrollOffset = initialViewport.firstVisibleItemScrollOffset,
         )
+    HandleTabReselection(waterfallState, screenModel::refresh)
 
     LaunchedEffect(Unit) { screenModel.load() }
     LaunchedEffect(screenModel, contextId, feedRepository) {

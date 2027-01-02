@@ -25,6 +25,7 @@ import me.domino.fa2.domain.submissionviewer.api.SubmissionContextSourceKind
 import me.domino.fa2.domain.submissionviewer.api.SubmissionPageSnapshot
 import me.domino.fa2.domain.submissionviewer.api.WaterfallViewportState
 import me.domino.fa2.ui.app.navigation.AppScreen
+import me.domino.fa2.ui.app.navigation.HandleTabReselection
 import me.domino.fa2.ui.app.navigation.goBackHome
 import me.domino.fa2.ui.app.navigation.openSubmissionFromList
 import me.domino.fa2.ui.app.scaffold.BrowseRouteTopBar
@@ -82,6 +83,7 @@ private constructor(
             initialFirstVisibleItemIndex = initialViewport.firstVisibleItemIndex,
             initialFirstVisibleItemScrollOffset = initialViewport.firstVisibleItemScrollOffset,
         )
+    HandleTabReselection(waterfallState, screenModel::refresh)
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(state.appliedFilter, state.submissions, state.nextPageUrl) {

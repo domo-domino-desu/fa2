@@ -7,8 +7,7 @@ internal fun onlineScenarios(ui: TaoUiDriver): LinkedHashMap<String, suspend () 
                 {
                   ui.click("nav-feed")
                   ui.get("submission-waterfall-card")
-                  ui.scroll()
-                  ui.scroll(down = false)
+                  checkReselection(ui, "nav-feed")
                   ui.pagination(jump = false)
                   listRoundtrip(ui)
                 },
@@ -16,12 +15,14 @@ internal fun onlineScenarios(ui: TaoUiDriver): LinkedHashMap<String, suspend () 
                 {
                   ui.click("nav-browse")
                   ui.get("submission-waterfall-card")
+                  checkReselection(ui, "nav-browse")
                   ui.pagination()
                   listRoundtrip(ui)
                 },
             "nav-search" to
                 {
                   search(ui)
+                  checkReselection(ui, "nav-search")
                   ui.pagination()
                   listRoundtrip(ui)
                 },
@@ -201,4 +202,21 @@ private suspend fun openSubmission(ui: TaoUiDriver) {
     }
   }
   ui.click("submission-waterfall-card")
+}
+
+private suspend fun checkReselection(ui: TaoUiDriver, tab: String) {
+  fun atTop() = ui.state("browse-list") == "index=0;offset=0;scrolling=false"
+  fun idle() = ui.state("waterfall-refresh") == "refreshing=false"
+  ui.until("initial-refresh-complete") { idle() }
+  ui.scroll()
+  check(!atTop())
+  ui.click(tab, settle = false)
+  ui.until("reselect-scroll-to-top") {
+    check(idle()) { "Reselecting away from the top must only scroll" }
+    atTop()
+  }
+  if (tab == "nav-search") return
+  ui.click(tab, settle = false)
+  ui.until("reselect-refresh-start") { ui.state("waterfall-refresh") == "refreshing=true" }
+  ui.until("reselect-refresh-end") { idle() && atTop() }
 }
