@@ -391,10 +391,9 @@ private fun resolveTopBarActions(
 
     is SubmissionPagerUiState.Data -> {
       val currentItem = state.submissions.getOrNull(state.currentIndex)
-      val currentDetail =
-          currentItem?.let { item ->
-            state.detailBySid[item.id] as? SubmissionDetailUiState.Success
-          }
+      val currentDetail = currentItem?.let { item ->
+        state.detailBySid[item.id] as? SubmissionDetailUiState.Success
+      }
       SubmissionTopBarActions(
           shareUrl =
               currentDetail?.detail?.submissionUrl
@@ -486,7 +485,6 @@ private suspend fun writeTranslationSidecarFiles(
 ): List<String> {
   val currentDetailState = detailState ?: return emptyList()
   val savePath = settings.downloadSavePath.trim()
-  if (savePath.isBlank()) return emptyList()
   val sidecarFiles =
       buildSubmissionTranslationSidecarFiles(
           submissionId = request.submissionId,
@@ -499,6 +497,7 @@ private suspend fun writeTranslationSidecarFiles(
       PlatformTextFileDestination.Directory(
           path = savePath,
           relativeDirectories = resolveDownloadRelativeDirectories(settings, request),
+          defaultFolderName = "FA2",
       )
   return buildList {
     sidecarFiles.forEach { file ->

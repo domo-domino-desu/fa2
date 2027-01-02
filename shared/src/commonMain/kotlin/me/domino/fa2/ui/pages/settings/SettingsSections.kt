@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ddd.platform.file.formatDownloadSavePath
 import ddd.platform.file.rememberPlatformDirectoryPicker
 import ddd.translation.IndexTranslateModel
 import ddd.translation.OpenAiTranslationConfig
@@ -155,8 +156,14 @@ internal fun DownloadSettingsSection(draft: SettingsDraft, onDraftChange: (Setti
     }
   }
   DownloadSection(
-      path = draft.downloadSavePath.ifBlank { stringResource(Res.string.accessibility_not_set) },
+      path = formatDownloadSavePath(draft.downloadSavePath, "FA2"),
       choosePath = triggerDirectoryPicker,
+      onResetPath =
+          if (draft.downloadSavePath.isNotBlank()) {
+            { onDraftChange(draft.copy(downloadSavePath = "")) }
+          } else {
+            null
+          },
       indexing = draft.downloadAllowMediaIndexing,
       onIndexingChange = { onDraftChange(draft.copy(downloadAllowMediaIndexing = it)) },
       folder =

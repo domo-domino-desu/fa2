@@ -2,18 +2,17 @@ package me.domino.fa2.ui.components.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import ddd.platform.file.PlatformDownloadWriteRequest
+import ddd.platform.file.PlatformDownloadWriteResult
+import ddd.platform.file.rememberPlatformDownloadWriter
 import fa2.shared.generated.resources.*
-import java.io.File
-import java.nio.file.AtomicMoveNotSupportedException
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import me.domino.fa2.data.remote.fa.media.AttachmentDownloadResult
 import me.domino.fa2.data.remote.fa.media.AttachmentDownloadSource
 import me.domino.fa2.data.settings.AppSettingsService
 import me.domino.fa2.ui.i18n.appString
 import org.koin.compose.koinInject
+
+private const val FA2_DEFAULT_DOWNLOAD_FOLDER = "FA2"
 
 @Composable
 actual fun rememberPlatformUrlDownloader():
@@ -22,137 +21,79 @@ actual fun rememberPlatformUrlDownloader():
   val downloadSource = koinInject<AttachmentDownloadSource>()
   /** 注入全局设置服务。 */
   val settingsService = koinInject<AppSettingsService>()
+  /** 注入跨平台下载写入器。 */
+  val writeDownload = rememberPlatformDownloadWriter()
   /** 记住平台下载处理函数。 */
-  return remember(downloadSource, settingsService) {
-    { request -> downloadToConfiguredDirectory(request, downloadSource, settingsService) }
+  return remember(downloadSource, settingsService, writeDownload) {
+    { request ->
+      downloadToConfiguredDirectory(request, downloadSource, settingsService, writeDownload)
+    }
   }
 }
 
-/** 将附件保存到已配置目录。 */
+/** 将附件保存到已配置目录（未配置时自动保存到系统默认 Downloads/FA2）。 */
 private suspend fun downloadToConfiguredDirectory(
     request: PlatformDownloadRequest,
     downloadSource: AttachmentDownloadSource,
     settingsService: AppSettingsService,
-): PlatformDownloadResult =
-    withContext(Dispatchers.IO) {
-      val normalizedUrl = request.downloadUrl.trim()
-      if (normalizedUrl.isBlank()) {
-        return@withContext PlatformDownloadResult.HandledFailure(
-            appString(Res.string.missing_attachment_download_url)
-        )
-      }
+    writeDownload: suspend (PlatformDownloadWriteRequest) -> PlatformDownloadWriteResult,
+): PlatformDownloadResult {
+  val normalizedUrl = request.downloadUrl.trim()
+  if (normalizedUrl.isBlank()) {
+    return PlatformDownloadResult.HandledFailure(
+        appString(Res.string.missing_attachment_download_url)
+    )
+  }
 
-      settingsService.ensureLoaded()
-      val settings = settingsService.settings.value
-      val savePath = settings.downloadSavePath.trim()
-      if (savePath.isBlank()) {
-        return@withContext PlatformDownloadResult.HandledFailure(
-            appString(Res.string.download_save_path_not_configured)
-        )
-      }
-
-      val rootDirectory = File(savePath)
-      if (!rootDirectory.exists() && !rootDirectory.mkdirs()) {
-        return@withContext saveFailed(
-            appString(Res.string.download_save_error_cannot_create_save_directory)
-        )
-      }
-      if (!rootDirectory.isDirectory) {
-        return@withContext saveFailed(appString(Res.string.download_save_error_invalid_path))
-      }
-
-      val targetDirectory =
-          resolveDownloadRelativeDirectories(settings, request).fold(rootDirectory) {
-              current,
-              segment ->
-            File(current, segment)
-          }
-      if (!targetDirectory.exists() && !targetDirectory.mkdirs()) {
-        return@withContext saveFailed(
-            appString(Res.string.download_save_error_cannot_create_subdirectory)
-        )
-      }
-
-      runCatching { syncNoMediaFlag(rootDirectory, settings.downloadAllowMediaIndexing) }
-          .getOrElse { error ->
-            return@withContext saveFailed(
-                error.message ?: appString(Res.string.download_save_error_sync_nomedia_failed)
-            )
-          }
-
-      val baseName = buildDownloadFileBaseName(settings, request)
-      val provisionalExtension =
+  settingsService.ensureLoaded()
+  val settings = settingsService.settings.value
+  val baseName = buildDownloadFileBaseName(settings, request)
+  val provisionalExtension =
+      resolveDownloadFileExtension(
+          fileNameHint = request.downloadFileNameHint,
+          downloadUrl = request.downloadUrl,
+          contentType = null,
+      )
+  val provisionalFileName = composeFileName(baseName, provisionalExtension)
+  return when (
+      val result = downloadSource.fetch(url = normalizedUrl, fileName = provisionalFileName)
+  ) {
+    is AttachmentDownloadResult.Success -> {
+      val finalExtension =
           resolveDownloadFileExtension(
               fileNameHint = request.downloadFileNameHint,
               downloadUrl = request.downloadUrl,
-              contentType = null,
+              contentType = result.payload.contentType,
           )
-      val provisionalFileName = composeFileName(baseName, provisionalExtension)
+      val finalName = composeFileName(baseName, finalExtension)
+      val mimeType =
+          result.payload.contentType?.substringBefore(';')?.trim()?.ifBlank { null }
+              ?: "application/octet-stream"
       when (
-          val result = downloadSource.fetch(url = normalizedUrl, fileName = provisionalFileName)
-      ) {
-        is AttachmentDownloadResult.Success -> {
-          val finalExtension =
-              resolveDownloadFileExtension(
-                  fileNameHint = request.downloadFileNameHint,
-                  downloadUrl = request.downloadUrl,
-                  contentType = result.payload.contentType,
+          val writeResult =
+              writeDownload(
+                  PlatformDownloadWriteRequest(
+                      configuredDirectoryPath = settings.downloadSavePath.trim(),
+                      defaultFolderName = FA2_DEFAULT_DOWNLOAD_FOLDER,
+                      relativeDirectories = resolveDownloadRelativeDirectories(settings, request),
+                      fileName = finalName,
+                      mimeType = mimeType,
+                      allowMediaIndexing = settings.downloadAllowMediaIndexing,
+                      bytes = result.payload.bytes,
+                  )
               )
-          val finalName = composeFileName(baseName, finalExtension)
-          val targetFile = File(targetDirectory, finalName)
-          val writeSuccess =
-              runCatching { writeAtomically(targetFile, result.payload.bytes) }.isSuccess
-          if (!writeSuccess) {
-            return@withContext saveFailed(
-                appString(Res.string.download_save_error_cannot_write_target_file)
-            )
-          }
-          PlatformDownloadResult.Saved
-        }
-
-        is AttachmentDownloadResult.Blocked -> saveFailed(result.reason)
-
-        is AttachmentDownloadResult.Challenge ->
-            saveFailed(appString(Res.string.cloudflare_challenge_title))
-
-        is AttachmentDownloadResult.Failed -> saveFailed(result.message)
+      ) {
+        is PlatformDownloadWriteResult.Saved -> PlatformDownloadResult.Saved
+        is PlatformDownloadWriteResult.Failure -> saveFailed(writeResult.message)
       }
     }
 
-private fun writeAtomically(targetFile: File, bytes: ByteArray) {
-  val directory = checkNotNull(targetFile.parentFile)
-  val temporaryFile = File.createTempFile(".fa2-", ".part", directory)
-  try {
-    temporaryFile.outputStream().use { output ->
-      output.write(bytes)
-      output.flush()
-    }
-    try {
-      Files.move(
-          temporaryFile.toPath(),
-          targetFile.toPath(),
-          StandardCopyOption.ATOMIC_MOVE,
-          StandardCopyOption.REPLACE_EXISTING,
-      )
-    } catch (_: AtomicMoveNotSupportedException) {
-      Files.move(temporaryFile.toPath(), targetFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
-    }
-  } finally {
-    temporaryFile.delete()
-  }
-}
+    is AttachmentDownloadResult.Blocked -> saveFailed(result.reason)
 
-/** 同步根目录 `.nomedia` 标记。 */
-private fun syncNoMediaFlag(rootDirectory: File, allowMediaIndexing: Boolean) {
-  val marker = File(rootDirectory, ".nomedia")
-  if (allowMediaIndexing) {
-    if (marker.exists()) {
-      marker.delete()
-    }
-    return
-  }
-  if (!marker.exists()) {
-    marker.createNewFile()
+    is AttachmentDownloadResult.Challenge ->
+        saveFailed(appString(Res.string.cloudflare_challenge_title))
+
+    is AttachmentDownloadResult.Failed -> saveFailed(result.message)
   }
 }
 
